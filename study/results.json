@@ -1,0 +1,376 @@
+{
+ "practice": [
+  {
+   "from_end_of": 2010,
+   "wells": 5016,
+   "left_out_unknown": 143,
+   "fields": 126,
+   "none_in_last_year": 145,
+   "methods": {
+    "welldecline": {
+     "miss_share_of_gas": 0.3433,
+     "miss_per_well": 0.34176,
+     "all_wells_together": 0.12546
+    },
+    "decline curve (Arps)": {
+     "miss_share_of_gas": 0.40665,
+     "miss_per_well": 0.35681,
+     "all_wells_together": 0.09972
+    },
+    "same as last year": {
+     "miss_share_of_gas": 0.5353,
+     "miss_per_well": 0.36646,
+     "all_wells_together": 0.4091
+    },
+    "halfway curve, no similar wells": {
+     "miss_share_of_gas": 0.4712,
+     "miss_per_well": 0.34548,
+     "all_wells_together": 0.32207
+    }
+   },
+   "lead_over_arps": {
+    "miss_share_of_gas": [
+     0.0154,
+     0.1377
+    ],
+    "miss_per_well": [
+     -0.0174,
+     0.0239
+    ]
+   },
+   "asked_80": 0.8,
+   "asked_95": 0.95,
+   "inside_80": 0.7099,
+   "inside_80_if_not_widened": 0.7099,
+   "flags": {
+    "wells": 5016,
+    "low": 293,
+    "high": 340,
+    "plain_rule_drop_to": 0.383,
+    "planted_in": 4591,
+    "planted": [
+     {
+      "drop_to": 0.5,
+      "caught": 1804,
+      "caught_plain": 868
+     },
+     {
+      "drop_to": 0.25,
+      "caught": 3368,
+      "caught_plain": 4167
+     }
+    ]
+   }
+  },
+  {
+   "from_end_of": 2011,
+   "wells": 5271,
+   "left_out_unknown": 179,
+   "fields": 126,
+   "none_in_last_year": 271,
+   "methods": {
+    "welldecline": {
+     "miss_share_of_gas": 0.36978,
+     "miss_per_well": 0.36635,
+     "all_wells_together": 0.14012
+    },
+    "decline curve (Arps)": {
+     "miss_share_of_gas": 0.41018,
+     "miss_per_well": 0.39149,
+     "all_wells_together": 0.10958
+    },
+    "same as last year": {
+     "miss_share_of_gas": 0.55894,
+     "miss_per_well": 0.40815,
+     "all_wells_together": 0.41328
+    },
+    "halfway curve, no similar wells": {
+     "miss_share_of_gas": 0.48051,
+     "miss_per_well": 0.38534,
+     "all_wells_together": 0.30849
+    }
+   },
+   "lead_over_arps": {
+    "miss_share_of_gas": [
+     -0.0127,
+     0.0965
+    ],
+    "miss_per_well": [
+     0.0017,
+     0.0323
+    ]
+   },
+   "asked_80": 0.8,
+   "asked_95": 0.95,
+   "inside_80": 0.7325,
+   "inside_80_if_not_widened": 0.7325,
+   "flags": {
+    "wells": 5271,
+    "low": 324,
+    "high": 197,
+    "plain_rule_drop_to": 0.326,
+    "planted_in": 4821,
+    "planted": [
+     {
+      "drop_to": 0.5,
+      "caught": 1800,
+      "caught_plain": 426
+     },
+     {
+      "drop_to": 0.25,
+      "caught": 3343,
+      "caught_plain": 4035
+     }
+    ]
+   }
+  },
+  {
+   "from_end_of": 2012,
+   "wells": 5456,
+   "left_out_unknown": 187,
+   "fields": 133,
+   "none_in_last_year": 378,
+   "methods": {
+    "welldecline": {
+     "miss_share_of_gas": 0.39167,
+     "miss_per_well": 0.38866,
+     "all_wells_together": 0.11065
+    },
+    "decline curve (Arps)": {
+     "miss_share_of_gas": 0.45568,
+     "miss_per_well": 0.41877,
+     "all_wells_together": 0.10348
+    },
+    "same as last year": {
+     "miss_share_of_gas": 0.5601,
+     "miss_per_well": 0.41027,
+     "all_wells_together": 0.38339
+    },
+    "halfway curve, no similar wells": {
+     "miss_share_of_gas": 0.519,
+     "miss_per_well": 0.41722,
+     "all_wells_together": 0.30149
+    }
+   },
+   "lead_over_arps": {
+    "miss_share_of_gas": [
+     0.0299,
+     0.1186
+    ],
+    "miss_per_well": [
+     0.0114,
+     0.0367
+    ]
+   },
+   "asked_80": 0.8,
+   "asked_95": 0.95,
+   "inside_80": 0.7216,
+   "inside_80_if_not_widened": 0.7216,
+   "flags": {
+    "wells": 5456,
+    "low": 202,
+    "high": 294,
+    "plain_rule_drop_to": 0.125,
+    "planted_in": 5158,
+    "planted": [
+     {
+      "drop_to": 0.5,
+      "caught": 1560,
+      "caught_plain": 27
+     },
+     {
+      "drop_to": 0.25,
+      "caught": 3336,
+      "caught_plain": 170
+     }
+    ]
+   }
+  },
+  {
+   "from_end_of": 2013,
+   "wells": 5556,
+   "left_out_unknown": 177,
+   "fields": 140,
+   "none_in_last_year": 341,
+   "methods": {
+    "welldecline": {
+     "miss_share_of_gas": 0.35444,
+     "miss_per_well": 0.3551,
+     "all_wells_together": 0.13581
+    },
+    "decline curve (Arps)": {
+     "miss_share_of_gas": 0.39433,
+     "miss_per_well": 0.37836,
+     "all_wells_together": 0.0851
+    },
+    "same as last year": {
+     "miss_share_of_gas": 0.59284,
+     "miss_per_well": 0.35618,
+     "all_wells_together": 0.49884
+    },
+    "halfway curve, no similar wells": {
+     "miss_share_of_gas": 0.4663,
+     "miss_per_well": 0.38399,
+     "all_wells_together": 0.30747
+    }
+   },
+   "lead_over_arps": {
+    "miss_share_of_gas": [
+     0.0047,
+     0.073
+    ],
+    "miss_per_well": [
+     0.0149,
+     0.0389
+    ]
+   },
+   "asked_80": 0.8,
+   "asked_95": 0.95,
+   "inside_80": 0.7374,
+   "inside_80_if_not_widened": 0.7374,
+   "flags": {
+    "wells": 5556,
+    "low": 212,
+    "high": 186,
+    "plain_rule_drop_to": 0.274,
+    "planted_in": 5264,
+    "planted": [
+     {
+      "drop_to": 0.5,
+      "caught": 1353,
+      "caught_plain": 288
+     },
+     {
+      "drop_to": 0.25,
+      "caught": 3250,
+      "caught_plain": 3998
+     }
+    ]
+   }
+  },
+  {
+   "from_end_of": 2014,
+   "wells": 5634,
+   "left_out_unknown": 178,
+   "fields": 132,
+   "none_in_last_year": 295,
+   "methods": {
+    "welldecline": {
+     "miss_share_of_gas": 0.44078,
+     "miss_per_well": 0.36163,
+     "all_wells_together": 0.2402
+    },
+    "decline curve (Arps)": {
+     "miss_share_of_gas": 0.44716,
+     "miss_per_well": 0.37674,
+     "all_wells_together": 0.18059
+    },
+    "same as last year": {
+     "miss_share_of_gas": 0.6773,
+     "miss_per_well": 0.38589,
+     "all_wells_together": 0.5814
+    },
+    "halfway curve, no similar wells": {
+     "miss_share_of_gas": 0.5535,
+     "miss_per_well": 0.38368,
+     "all_wells_together": 0.42067
+    }
+   },
+   "lead_over_arps": {
+    "miss_share_of_gas": [
+     -0.0319,
+     0.0314
+    ],
+    "miss_per_well": [
+     -0.0021,
+     0.0367
+    ]
+   },
+   "asked_80": 0.8,
+   "asked_95": 0.95,
+   "inside_80": 0.7542,
+   "inside_80_if_not_widened": 0.7542,
+   "flags": {
+    "wells": 5634,
+    "low": 265,
+    "high": 123,
+    "plain_rule_drop_to": 0.234,
+    "planted_in": 5249,
+    "planted": [
+     {
+      "drop_to": 0.5,
+      "caught": 1415,
+      "caught_plain": 226
+     },
+     {
+      "drop_to": 0.25,
+      "caught": 3345,
+      "caught_plain": 2621
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "from_end_of": 2019,
+  "wells": 5249,
+  "left_out_unknown": 110,
+  "fields": 113,
+  "none_in_last_year": 143,
+  "methods": {
+   "welldecline": {
+    "miss_share_of_gas": 0.27795,
+    "miss_per_well": 0.37249,
+    "all_wells_together": -0.08274
+   },
+   "decline curve (Arps)": {
+    "miss_share_of_gas": 0.30708,
+    "miss_per_well": 0.40253,
+    "all_wells_together": -0.0829
+   },
+   "same as last year": {
+    "miss_share_of_gas": 0.39371,
+    "miss_per_well": 0.41787,
+    "all_wells_together": 0.24864
+   },
+   "halfway curve, no similar wells": {
+    "miss_share_of_gas": 0.30107,
+    "miss_per_well": 0.37799,
+    "all_wells_together": 0.0576
+   }
+  },
+  "lead_over_arps": {
+   "miss_share_of_gas": [
+    0.0172,
+    0.0433
+   ],
+   "miss_per_well": [
+    0.0246,
+    0.0454
+   ]
+  },
+  "asked_80": 0.85,
+  "asked_95": 0.98,
+  "inside_80": 0.8411,
+  "inside_80_if_not_widened": 0.7931,
+  "flags": {
+   "wells": 5249,
+   "low": 188,
+   "high": 94,
+   "plain_rule_drop_to": 0.076,
+   "planted_in": 4967,
+   "planted": [
+    {
+     "drop_to": 0.5,
+     "caught": 546,
+     "caught_plain": 64
+    },
+    {
+     "drop_to": 0.25,
+     "caught": 1524,
+     "caught_plain": 237
+    }
+   ]
+  }
+ }
+}

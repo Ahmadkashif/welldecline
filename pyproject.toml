@@ -1,0 +1,21 @@
+[project]
+name = "welldecline"
+version = "0.1.0"
+description = "Forecasts yearly gas from old wells with ranges and flags wells that broke their pattern"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+welldecline = "welldecline.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/welldecline"]

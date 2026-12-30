@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>welldecline</title>
+<style>
+:root{--ink:#101a33;--soft:#55607a;--line:#d6dbe6;--next:#1d4ed8;--band:#dbe6fb;--flag:#b4236a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Cantarell,"Segoe UI",Ubuntu,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:36px 16px 56px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+h2{font-size:22px;margin:52px 0 6px}p{margin:0 0 12px;color:var(--soft);max-width:44em}
+#say b{color:var(--ink)}#say{color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:var(--soft);margin:14px 0 0}.key span{display:inline-flex;gap:7px;align-items:center}
+.key i{width:16px;height:3px;background:var(--ink)}.key .n{background:var(--next)}.key .b{height:11px;background:var(--band)}.key .f{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--flag)}
+svg{display:block;width:100%;height:auto}svg text{font:13px Cantarell,"Segoe UI",Ubuntu,system-ui,sans-serif;fill:var(--soft)}
+.box{position:relative}#tip{position:absolute;top:8px;background:#fff;border:1px solid var(--ink);padding:6px 10px;font-size:14px;line-height:1.4;pointer-events:none;display:none;white-space:nowrap;border-radius:4px}
+#wells{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:28px}
+#wells button{font:inherit;color:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:4px;padding:9px 10px;cursor:pointer}
+#wells button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}#wells button:hover{border-color:var(--ink)}
+button:focus-visible,#big:focus-visible{outline:3px solid var(--next);outline-offset:2px}
+#wells small{display:block;color:var(--soft);font-size:13px}#wells .odd small{color:var(--flag);font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{padding:8px 0 8px 14px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);vertical-align:bottom}tbody tr:first-child td{font-weight:700}.wide{overflow-x:auto}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);gap:16px}#wells{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<div class="top"><div><h1>How much gas is left in the next five years?</h1>
+<p>Each well is compared with thousands of past wells of the same size, trend and steadiness. What those wells did next gives the forecast, and how much they differed gives the range.</p>
+<p id="say" aria-live="polite"></p></div>
+<div><div class="box"><svg id="big" role="img" tabindex="0"></svg><div id="tip"></div></div>
+<div class="key"><span><i></i>Reported</span><span><i class="n"></i>Forecast</span><span><i class="b"></i>Range meant to hold 4 in 5 wells</span><span><i class="f"></i>Outside its usual range</span></div></div></div>
+<div id="wells"></div><p style="margin-top:12px">These twelve wells are made up. Pick one.</p>
+<h2>Tested on real wells</h2><p id="lead"></p><div class="wide"><table id="methods"></table></div>
+<p id="cover" style="margin-top:16px"></p>
+<footer>Study data: New York State Department of Environmental Conservation, yearly well production from 2001. A flag can be a fault, a repair, a shut-in or a reporting slip. This is not a reserves estimate, and not engineering or investment advice.</footer>
+</main><script>
+const D=/*DATA*/null,T=D.study.test,$=i=>document.getElementById(i),n0=x=>Math.round(x).toLocaleString("en-US"),pc=x=>(100*x).toFixed(1)+"%";
+const rank={low:0,high:1,usual:2},label={low:"Lower than usual",high:"Higher than usual",usual:"As usual","not enough history":"Too little history"};
+const W=[...D.wells].sort((a,b)=>rank[a.answer]-rank[b.answer]);let at=0,geo;
+const odd=w=>w.answer=="low"||w.answer=="high";
+function plot(w,wide,high,full){
+ const h=w.history,F=w.next?w.next.years:[],a=h[0][0],b=w.last_year+5,L=full?52:2,B=full?26:3,T0=full?14:4,top=1.05*Math.max(...h.map(p=>p[1]),...F.map(f=>f.high));
+ const x=y=>L+(wide-L-8)*(y-a)/(b-a),y=v=>high-B-(high-B-T0)*v/top;let g="";
+ if(full){const step=[100,200,250,500,1000,2000,2500,5000].find(s=>top/s<=5)||10000;for(let v=0;v<=top;v+=step)g+=`<line x1="${L}" x2="${wide}" y1="${y(v)}" y2="${y(v)}" stroke="#d6dbe6"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${n0(v)}</text>`;
+  for(let q=a;q<=b;q++)if((b-q)%5==0&&q>a)g+=`<text x="${x(q)}" y="${high-6}" text-anchor="${q==b?"end":"middle"}">${q}</text>`;g+=`<text x="${L+4}" y="11">Mcf a year</text>`}
+ const s=[w.last_year,h[h.length-1][1]];
+ if(F.length){const up=F.map((f,i)=>x(s[0]+i+1)+" "+y(f.high)),dn=F.map((f,i)=>x(s[0]+i+1)+" "+y(f.low)).reverse();g+=`<path d="M${x(s[0])} ${y(s[1])}L${up.join("L")}L${dn.join("L")}Z" fill="#dbe6fb"/><path d="M${x(s[0])} ${y(s[1])}L${F.map((f,i)=>x(s[0]+i+1)+" "+y(f.middle)).join("L")}" fill="none" stroke="#1d4ed8" stroke-width="2"/>`}
+ g+=`<path d="M${h.map(p=>x(p[0])+" "+y(p[1])).join("L")}" fill="none" stroke="#101a33" stroke-width="2" stroke-linejoin="round"/>`;
+ if(odd(w))g+=`<circle cx="${x(s[0])}" cy="${y(s[1])}" r="${full?7:4}" fill="#fff" stroke="#b4236a" stroke-width="3"/>`;
+ if(full){g+=`<line id="cross" y1="${T0}" y2="${high-B}" stroke="#101a33" visibility="hidden"/>`;geo={x,a,b,L,wide,w}}
+ return g}
+function draw(){const w=W[at],wide=Math.max(300,$("big").parentNode.clientWidth),high=wide<500?260:330;$("big").setAttribute("viewBox",`0 0 ${wide} ${high}`);$("big").innerHTML=plot(w,wide,high,true);$("big").setAttribute("aria-label",`Yearly gas for ${w.well}. ${label[w.answer]}.`);
+ const t=w.next&&w.next.total;$("say").innerHTML=`<b>${w.well}.</b> ${w.expected?`${w.last_year} gave ${n0(w.gas)} Mcf. Wells like it usually give ${n0(w.expected.low)} to ${n0(w.expected.high)}. <b>${label[w.answer]}.</b>`:"Too little history to judge."} ${t?`The next five years should give about <b>${n0(t.middle)} Mcf</b>, and ${n0(t.low)} to ${n0(t.high)} is likely.`:"It has stopped, so there is no forecast."}`;
+ $("wells").innerHTML=W.map((w,i)=>`<button data-i="${i}" aria-pressed="${i==at}" class="${odd(w)?"odd":""}">${w.well}<small>${label[w.answer]}</small><svg viewBox="0 0 150 54" aria-hidden="true">${plot(w,150,54,false)}</svg></button>`).join("")}
+$("wells").onclick=e=>{const b=e.target.closest("button");if(b){at=+b.dataset.i;draw();$("wells").children[at].focus({preventScroll:true})}};
+function show(y){const {x,a,b,wide,w}=geo;y=geo.y=Math.max(a,Math.min(b,y));const h=w.history.find(p=>p[0]==y),f=w.next&&w.next.years[y-w.last_year-1],t=$("tip"),c=$("cross");c.setAttribute("x1",x(y));c.setAttribute("x2",x(y));c.setAttribute("visibility","visible");
+ t.innerHTML=`<b>${y}</b><br>`+(h?`${n0(h[1])} Mcf`:f?`About ${n0(f.middle)} Mcf<br>${n0(f.low)} to ${n0(f.high)}`:"No forecast");t.style.display="block";t.style.left=Math.max(0,Math.min(wide-t.offsetWidth,x(y)+(x(y)>wide/2?-t.offsetWidth-12:12)))+"px"}
+$("big").onpointermove=$("big").onpointerdown=e=>{const r=$("big").getBoundingClientRect();show(Math.round(geo.a+(e.clientX-r.left-geo.L)/(geo.wide-geo.L-8)*(geo.b-geo.a)))};
+$("big").onpointerleave=$("big").onblur=()=>{$("tip").style.display="none";$("cross").setAttribute("visibility","hidden")};
+$("big").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show((geo.y||geo.w.last_year)+d)}};
+$("lead").textContent=`${n0(T.wells)} New York gas wells, forecast from the end of ${T.from_end_of} for ${T.from_end_of+1} to ${T.from_end_of+5}. The method saw nothing after ${T.from_end_of}.`;
+$("methods").innerHTML="<thead><tr><th>Five-year total</th><th>Miss, share of all gas</th><th>Typical miss per well</th><th>All wells added up</th></tr></thead><tbody>"+Object.entries(T.methods).map(([k,m])=>`<tr><td>${k}</td><td>${pc(m.miss_share_of_gas)}</td><td>${pc(m.miss_per_well)}</td><td>${pc(Math.abs(m.all_wells_together))} too ${m.all_wells_together<0?"low":"high"}</td></tr>`).join("")+"</tbody>";
+$("cover").textContent=`The range is meant to hold 80% of wells. It held ${pc(T.inside_80)}.`;
+let w=0;function fit(){if(innerWidth!=w){w=innerWidth;draw()}}addEventListener("resize",fit);fit();
+</script></body></html>
